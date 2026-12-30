@@ -49,6 +49,35 @@ Este documento registra las pruebas realizadas en el laboratorio para validar la
 
 **Estado:** completado.
 
+## SOC-004: Monitorización de creación de procesos en Windows
+
+**Objetivo:** Verificar la recopilación de eventos de creación de procesos mediante Sysmon y Wazuh.
+
+**Endpoint:** WIN-SMTI5PKQ48E  
+**Agente Wazuh:** 002  
+**Sistema operativo:** Windows Server 2019  
+**Fuente de eventos:** Microsoft-Windows-Sysmon/Operational  
+**Evento Sysmon:** Event ID 1 - Process Create
+
+### Actividad realizada
+
+Se ejecutó el proceso `notepad.exe` en el endpoint Windows Server 2019 y se verificó que Wazuh recibiera y almacenara el evento generado por Sysmon.
+
+### Información recopilada
+
+- Proceso: `notepad.exe`
+- Proceso padre: `powershell.exe`
+- Usuario: Administrator
+- Ruta del ejecutable: `C:\Windows\System32\notepad.exe`
+- Hash SHA-256: registrado en el evento.
+
+### Resultado
+
+Se confirmó la recepción de eventos Sysmon Event ID 1 en Wazuh, incluyendo información del proceso, usuario, proceso padre y hash del ejecutable.
+
+**Estado:** Validado.
+
+
 ## SOC-005: Monitorización de autenticación SSH
 
 **Objetivo:** verificar la recopilación y análisis de eventos de autenticación SSH.
